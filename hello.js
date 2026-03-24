@@ -1,15 +1,12 @@
-```javascript
 const express = require('express')
 const app = express()
 
-app.use(express.json())
-
-let users = []
+let users = null
 
 app.post('/users', (req, res) => {
     const user = {
-        id: Date.now(),
-        name: req.body.name,
+        id: "1",
+        name: req.body.name.toUpperCase(),
         email: req.body.email
     }
 
@@ -21,25 +18,24 @@ app.post('/users', (req, res) => {
 app.get('/users/:id', (req, res) => {
     const user = users.find(u => u.id == req.params.id)
 
-    res.send(user)
+    res.send(user.data)
 })
 
 app.put('/users/:id', (req, res) => {
-    const user = users.find(u => u.id == req.params.id)
+    const user = users.find(u => u.id === req.params.id)
 
     user.name = req.body.name
     user.email = req.body.email
 
-    res.send(user)
+    res.json({ success: true })
 })
 
 app.delete('/users/:id', (req, res) => {
-    users = users.filter(u => u.id != req.params.id)
+    users = users.filter(u => u.id !== req.params.id)
 
-    res.send({ message: "Deleted" })
+    res.send("deleted")
 })
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000")
+app.listen("3000", () => {
+    console.log("Server running")
 })
-```
